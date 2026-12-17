@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial scale = 1.0">
+        <title>Biashara App | Deni Tracker</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="app-container">
+            <header class="header">
+                <div class="logo">
+                    <h2>BIASHARA APP</h2>
+                    <p>Deni Tracker</p>
+                </div>
+                <button id="logoutBtn">Logout</button>
+            </header>
+            <nav class="navbar">
+                <button class="nav-link active" data-section="dashboard">Dashboard</button>
+                <button class="nav-link" data-section="customers">Customers</button>
+                <button class="nav-link" data-section="deni">Deni</button>
+                <button class="nav-link" data-section="payments">Payments</button>
+                <button class="nav-link" data-section="reports">Reports</button>
+            </nav>
+            <main class="main-content">
+                <section id="dashboard" class="page active">
+                    <h1>Dashboard</h1>
+                    <p>Welcome to Biashara App.</p>
+                    <div class="dashboard-cards">
+                        <div class="summary-card">
+                            <h3>Total Deni Given</h3>
+                            <h2 id="totalDeni">KES 0</h2>
+                        </div>
+                        <div class="summary-card">
+                            <h3>Total Paid</h3>
+                            <h2 id="totalPaid">KES 0</h2>
+                        </div>
+                        <div class="summary-card">
+                            <h3>Balance Remaining</h3>
+                            <h2 id="totalBalance">KES 0</h2>
+                        </div>
+                        <div class="summary-card">
+                            <h3>Total Customers</h3>
+                            <h2 id="totalCustomers">0</h2>
+                        </div>
+                    </div>
+                    <div class="top-debtors">
+                        <h2>Top 5 People Who Owe Most</h2>
+                        <div id="topDebtorsList">
+                            <p class="empty-message">No outstanding debts yet.</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-customer-overview">
+                        <h2>Customer Debt Overview</h2>
+                        <div class="dashboard-customer-stats">
+                            <div class="summary-card">
+                                <h3>Customers with Debts</h3>
+                                <h2 id="dashboardOutstandingCustomers">0</h2>
+                            </div>
+                            <div class="summary-card">
+                                <h3>Fully Paid Customers</h3>
+                                <h2 id="dashboardPaidCustomers">0</h2>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="customers" class="page">
+                    <h1>Customers</h1>
+                    <p>Register and manage your shop customers.</p>
+
+                    <div class="customer-actions">
+                        <button id="addCustomerBtn">+ Add New Customer</button>
+                    </div>
+                    <div class="customer-search">
+                        <input type="text" id="customerSearch" placeholder="Search by name or phone number...">
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Full Name</th>
+                                    <th>Phone Number</th>
+                                    <th>Location / shop</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersTable">
+                                <tr>
+                                    <td colspan="4">No customers registered yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="customerFormContainer" class="form-container">
+                        <h2>Register New Customer</h2>
+                        <form id="customerForm">
+                            <div class="form-group">
+                                <label for="customerName">Full Name</label>
+                                <input type="text" id="customerName" placeholder="Enter customer full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerPhone">Phone Number</label>
+                                <input type="tel" id="customerPhone" 
+                                placeholder="0712345678 or 0112345678" pattern="0[17][0-9]{8}" maxlength="10" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerLocation">Location / Shop Name</label>
+                                <input type="text" id="customerLocation" 
+                                placeholder="Enter location or shop name" required>
+                            </div>
+                            <div class="form-buttons">
+                                <button type="submit" id="saveCustomerBtn">
+                                    Save Customer
+                                </button>
+                                <button type="button" id="cancelCustomerBtn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+                <section id="deni" class="page">
+                    <h1>Deni Management</h1>
+                    <p>Record and manage customer debts.</p>
+                    <div class="deni-actions">
+                        <button id="addDeniBtn">+ Add New Deni</button>
+                    </div>
+                    <div id="deniFormContainer" class="form-container">
+                        <h2>Record New Deni</h2>
+                        <form id="deniForm">
+                            <div class="form-group">
+                                <label for="deniCustomer">Select Customer</label>
+                                <select id="deniCustomer" required>
+                                    <option value="Choose Customer"></option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="deniItem">Item Taken</label>
+                                <input type="text" id="deniItem" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="deniAmount">Amount (KES)</label>
+                                <input type="number" id="deniAmount" min="0.01" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="deniDate">Date</label>
+                                <input type="date" id="deniDate" required>
+                            </div>
+                            <div class="form-buttons">
+                                <button type="submit">Save Deni</button>
+                                <button type="button" id="cancelDeniBtn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="deni-search">
+                        <input type="text" id="deniSearch" 
+                        placeholder="Search customer or item...">
+                    </div>
+                    <div class="deni-filter">
+                        <label for="deniStatusFilter">Filter by Status:</label>
+                        <select id="deniStatusFilter">
+                            <option value="ALL">All</option>
+                            <option value="UNPAID">Unpaid</option>
+                            <option value="Partial">Partial</option>
+                            <option value="PAID">Paid</option>
+                        </select>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Item Taken</th>
+                                    <th>Amount</th>
+                                    <th>Paid</th>
+                                    <th>Balance</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                    <th>Whatsapp</th>
+                                    <th>SMS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="deniTable">
+                                <tr>
+                                    <td colspan="10">No deni records yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <section id="payments" class="page">
+                    <h1>Payments Management</h1>
+                    <p>Record and track customer debt payments.</p>
+                    <div class="payment-actions">
+                    <button id="addPaymentBtn">+ Record New Payment</button>
+                    </div>
+                    <div id="paymentFormContainer" class="form-container">
+                        <h2>Record New Payment</h2>
+                        <form id="paymentForm">
+                            <div class="form-group">
+                                <label for="paymentDeni">Select Deni</label>
+                                <select id="paymentDeni" required>
+                                    <option value="">Choose Deni</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="paymentDeni">Amount Paid (KES)</label>
+                                <input type="number" id="paymentAmount" min="0.01" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="paymentDate">Payment Date</label>
+                                <input type="date" id="paymentDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="paymentMethod">Payment Method</label>
+                                <select id="paymentMethod" required>
+                                    <option value="">Choose Method</option>
+                                    <option value="Cash">Cash</option>
+                                    <option value="M-pesa">M-pesa</option>
+                                    <option value="Bank">Bank</option>
+                                </select>
+                            </div>
+                            <div class="form-buttons">
+                                <button type="submit">Save Payment</button>
+                                <button type="button" id="cancelPaymentBtn">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                    <h2>Payment History</h2>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Method</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentsTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+                <section id="reports" class="page">
+                    <h1>Reports</h1>
+                    <div class="dashboard-cards">
+                        <div class="card">
+                            <h3>Total Deni</h3>
+                            <p id="reportTotalDeni">Ksh 0</p>
+                        </div>
+                        <div class="card">
+                            <h3>Total Payments</h3>
+                            <p id="reportTotalPaid">Ksh 0</p>
+                        </div>
+                        <div class="card">
+                            <h3>Outstanding Balance</h3>
+                            <p id="reportOutstanding">Ksh 0</p>
+                        </div>
+                        <div class="card">
+                            <h3>Fully Paid Debts</h3>
+                            <p id="reportPaidCount">0</p>
+                        </div>
+                    </div>
+                    <div class="form-container reports-container">
+                        <h2>Customer Debt Report</h2>
+                        <div class="form-container reports-container">
+                            <h2>Outstanding Customers</h2>
+                            <button type="button" id="generateOutstandingBtn">
+                                Generate Outstanding Report
+                            </button>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Customer</th>
+                                            <th>Total Deni</th>
+                                            <th>Paid</th>
+                                            <th>Balance</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="outstandingTableBody"></tbody>
+                                </table>
+                            </div>
+                            <h2>Fully Paid Customers</h2>
+                            <button type="button" id="generateFullyPaidBtn">Generate Fully Paid Report</button>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Customer</th>
+                                            <th>Total Deni</th>
+                                            <th>Paid</th>
+                                            <th>Balance</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="fullyPaidTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="form-container reports-container">
+                            <h2>Payment History Report</h2>
+                            <label for="paymentStartDate">Start Date:</label>
+                    <input type="date" id="paymentStartDate">
+                    <label for="paymentEndDate">End Date:</label>
+                    <input type="date" id="paymentEndDate">
+                            <h3>Total Payments Received</h3>
+                            <p id="paymentReportTotal">KES 0</p>
+                            <button type="button" id="generatePaymentReportBtn">
+                                Generate Payment Report
+                            </button>
+                            <button type="button" id="downloadPaymentReportBtn">
+                                Download Payment Report
+                            </button>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Customer</th>
+                                            <th>Amount Paid</th>
+                                            <th>Date</th>
+                                            <th>Payment Method</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="paymentReportTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <button id="generateReportBtn" type="button">Generate Report</button>
+                        <button id="downloadReportBtn" type="button">Download Report</button>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Item</th>
+                                        <th>Total Deni</th>
+                                        <th>Paid</th>
+                                        <th>Balance</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <script src="script.js"></script>
+    </body>
+</html>
